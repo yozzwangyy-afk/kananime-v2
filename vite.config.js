@@ -10,6 +10,9 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react()],
     server: {
+      host: '0.0.0.0',
+      port: 3000,
+      allowedHosts: true,
       proxy: {
         '/api/anime': {
           target: base.origin,
@@ -17,6 +20,11 @@ export default defineConfig(({ mode }) => {
           rewrite: (p) => p.replace(/^\/api\/anime/, basePath),
         },
       },
+    },
+    preview: {
+      host: '0.0.0.0',
+      port: 3000,
+      allowedHosts: true,
     },
     build: {
       target: 'es2020',
